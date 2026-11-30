@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # A scheduled run has nothing to do if a run already ended well in the last 20 hours (the one started on time).
+  # A scheduled run has nothing to do if today's run (from 4:00 UTC) already ended well (the one started on time).
   serve:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -38,8 +38,9 @@ jobs:
           serve=true
           if [ "${{ github.event_name }}" = "schedule" ]; then
             ultimo=$(gh run list -R "${{ github.repository }}" --workflow dati.yml --status success -L 1 --json createdAt --jq '.[0].createdAt // ""')
-            if [ -n "$ultimo" ] && [ $(( $(date +%s) - $(date -d "$ultimo" +%s) )) -lt 72000 ]; then
-              echo "Already done at $ultimo"
+            oggi="$(date -u +%Y-%m-%d)T04:00:00Z"
+            if [[ "$ultimo" > "$oggi" ]]; then
+              echo "Today's run already done at $ultimo"
               serve=false
             fi
           fi
