@@ -7,6 +7,8 @@ name: Dati
 
 on:
   schedule:
+    # Only a fallback: GitHub starts scheduled runs hours late, so at 4:17 UTC the Gachara project on Supabase starts
+    # this workflow (pg_cron), and that starts at once. The late scheduled run then finds today's run and stops.
     - cron: "17 4 * * *"
   workflow_dispatch:
 
@@ -18,7 +20,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # A scheduled run has nothing to do if a run already ended well in the last 20 hours (the one started on time).
+  serve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+    outputs:
+      serve: ${{ steps.ultimo.outputs.serve }}
+    steps:
+      - name: The last run
+        id: ultimo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          serve=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            ultimo=$(gh run list -R "${{ github.repository }}" --workflow dati.yml --status success -L 1 --json createdAt --jq '.[0].createdAt // ""')
+            if [ -n "$ultimo" ] && [ $(( $(date +%s) - $(date -d "$ultimo" +%s) )) -lt 72000 ]; then
+              echo "Already done at $ultimo"
+              serve=false
+            fi
+          fi
+          echo "serve=$serve" >> "$GITHUB_OUTPUT"
+
   dati:
+    needs: serve
+    if: needs.serve.outputs.serve == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 210
     permissions:

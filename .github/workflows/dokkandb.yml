@@ -1,4 +1,4 @@
-# Gachara: the Dokkan data updater (checked every hour, it runs only when DokkanDB's data versions change). It runs here,
+# Gachara: the Dokkan data updater (checked every half hour, it runs only when DokkanDB's data versions change). It runs here,
 # in the public repository, because Actions minutes are free for public repositories. The code comes from the
 # private repository (CODICE_TOKEN); the result is an unsigned data package in the "dati-in-arrivo" release, which
 # the private repository signs and publishes (firma-dati.yml). The signing key never comes here.
@@ -7,15 +7,16 @@ name: DokkanDB
 
 on:
   schedule:
-    # Every hour, at minute 23: GitHub delays or drops scheduled runs (most of all on the hour), and a check that
-    # finds nothing new is one request. Free here (public repository).
+    # Only a fallback: GitHub starts scheduled runs hours late or drops them, so every half hour the Gachara project
+    # on Supabase starts this workflow with "controlla" (pg_cron), and that starts at once. A check that finds nothing
+    # new is one request. Free here (public repository).
     - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       modo:
-        description: "aggiorna (even if nothing changed) or nemici (also every missing enemy card, hours)"
+        description: "aggiorna (even if nothing changed), nemici (also every missing enemy card, hours) or controlla (only if DokkanDB changed, like the scheduled run)"
         type: choice
-        options: [aggiorna, nemici]
+        options: [aggiorna, nemici, controlla]
         default: aggiorna
 
 permissions:
@@ -28,7 +29,7 @@ concurrency:
 jobs:
   # One request: did DokkanDB's data versions change since the last run?
   controlla:
-    if: github.event_name == 'schedule'
+    if: github.event_name == 'schedule' || inputs.modo == 'controlla'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
@@ -55,7 +56,7 @@ jobs:
 
   aggiorna:
     needs: controlla
-    if: ${{ !cancelled() && (github.event_name == 'workflow_dispatch' || needs.controlla.outputs.cambiato == 'true') }}
+    if: ${{ !cancelled() && ((github.event_name == 'workflow_dispatch' && inputs.modo != 'controlla') || needs.controlla.outputs.cambiato == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: ${{ inputs.modo == 'nemici' && 330 || 90 }}
     permissions:
@@ -86,7 +87,7 @@ jobs:
       - name: Le novità
         env:
           DOKKANDB_NEMICI_MAX: ${{ inputs.modo == 'nemici' && '100000' || '150' }}
-        run: node --experimental-strip-types --no-warnings --import ./strumenti/alias.mjs scripts/aggiorna-dokkandb.mts ${{ inputs.modo == 'nemici' && '--nemici' || github.event_name == 'workflow_dispatch' && '--forza' || '' }}
+        run: node --experimental-strip-types --no-warnings --import ./strumenti/alias.mjs scripts/aggiorna-dokkandb.mts ${{ inputs.modo == 'nemici' && '--nemici' || inputs.modo == 'aggiorna' && '--forza' || '' }}
       - name: Lo stato aggiornato
         env:
           GH_TOKEN: ${{ secrets.CODICE_TOKEN }}
