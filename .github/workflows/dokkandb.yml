@@ -113,6 +113,7 @@ jobs:
       - name: Dokkan
         run: npm run importa -- dokkan
       - name: Il pacchetto
+        id: pacchetto
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -120,7 +121,23 @@ jobs:
           gh release download dati -R Axel3614/gachadex-releases -p manifesto.json -O "$RUNNER_TEMP/manifesto-prima.json" --clobber
           GACHARA_MANIFESTO_PRIMA="$RUNNER_TEMP/manifesto-prima.json" npm run pacchetto:dati -- pacchetto dokkan
           node -e 'const m = require("./pacchetto/manifesto.json"); if (!m.giochi.dokkan) { console.log("Dokkan not fully read: nothing to publish"); process.exit(1); }'
+          # The same Dokkan data as the published package (dates aside): nothing to sign, nothing for the apps to download.
+          # DokkanDB remakes gameData every hour even with nothing new, so most hourly runs stop here.
+          gh release download dati -R Axel3614/gachadex-releases -p 'dokkan.*' -D "$RUNNER_TEMP/prima" --clobber || true
+          node -e '
+            const fs = require("fs"), zlib = require("zlib");
+            const prima = JSON.parse(fs.readFileSync(process.env.RUNNER_TEMP + "/manifesto-prima.json", "utf8")).giochi?.dokkan?.file ?? {};
+            const ora = require("./pacchetto/manifesto.json").giochi.dokkan.file;
+            const senzaData = (p) => { const j = JSON.parse(zlib.gunzipSync(fs.readFileSync(p))); if (j && !Array.isArray(j)) delete j.aggiornatoIl; return JSON.stringify(j); };
+            const diversi = [...new Set([...Object.keys(prima), ...Object.keys(ora)])].filter((n) => {
+              const vecchio = prima[n] && process.env.RUNNER_TEMP + "/prima/" + prima[n].asset;
+              return !vecchio || !ora[n] || !fs.existsSync(vecchio) || senzaData(vecchio) !== senzaData("pacchetto/" + ora[n].asset);
+            });
+            console.log(diversi.length ? "Changed: " + diversi.join(", ") : "Same data as the published package: nothing to deliver");
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, "nuovo=" + (diversi.length > 0) + "\n");
+          '
       - name: Consegna
+        if: steps.pacchetto.outputs.nuovo == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           CODICE_TOKEN: ${{ secrets.CODICE_TOKEN }}
