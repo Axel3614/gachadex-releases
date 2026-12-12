@@ -1,0 +1,278 @@
+{
+ "formato": 1,
+ "creatoIl": "2026-12-12T11:11:07.932Z",
+ "giochi": {
+  "dokkan": {
+   "aggiornatoIl": "2026-12-12T11:10:02.974Z",
+   "file": {
+    "personaggi.json": {
+     "asset": "dokkan.personaggi.json.gz",
+     "sha256": "8d028df73d147b16cdf5cae69c61045f2930b8afee10320ab876e3bebfe2f16d",
+     "byte": 1116543,
+     "aggiornatoIl": "2026-12-12T11:10:02.974Z"
+    },
+    "impronte.json": {
+     "asset": "dokkan.impronte.json.gz",
+     "sha256": "02912f2b30194530d3a7b31ea0a5ed46162da33265edef5a91f49679bc7f35b4",
+     "byte": 1970635,
+     "aggiornatoIl": "2026-12-12T11:11:05.975Z"
+    },
+    "dettagli.json": {
+     "asset": "dokkan.dettagli.json.gz",
+     "sha256": "77509c8e8efdd276020d78fcde9a1f0471d3ca4dfd7c820a5100b48679204174",
+     "byte": 1137475,
+     "aggiornatoIl": "2026-12-12T11:10:02.974Z"
+    },
+    "catalogo.json": {
+     "asset": "dokkan.catalogo.json.gz",
+     "sha256": "8346cc372f90d9f102e52ae3102fca8c351231e796d60886318a227868eff481",
+     "byte": 253853,
+     "aggiornatoIl": "2026-12-12T11:10:02.974Z"
+    },
+    "banner.json": {
+     "asset": "dokkan.banner.json.gz",
+     "sha256": "018c7767cc121a7211bcc4b46c61042bf693dc2d53d3ea9bd08f903bf9b1ffee",
+     "byte": 87318,
+     "aggiornatoIl": "2026-12-12T11:10:03.100Z"
+    },
+    "eventi.json": {
+     "asset": "dokkan.eventi.json.gz",
+     "sha256": "241674164fffa5990e6af92c33a9c06520f77c23ebe80b01b7ac81106b07be49",
+     "byte": 2248533,
+     "aggiornatoIl": "2026-12-12T11:10:03.111Z"
+    },
+    "combattimento.json": {
+     "asset": "dokkan.combattimento.json.gz",
+     "sha256": "066cee1bd4309f9409d67747fdf5a9d8f2a22beb6505811fb7ee4616fc957340",
+     "byte": 3756389,
+     "aggiornatoIl": "2026-12-12T11:10:03.236Z"
+    },
+    "oggetti.json": {
+     "asset": "dokkan.oggetti.json.gz",
+     "sha256": "5393f14e031e498ac33b5a0cfa70e29bdb38047d76c99cc083a3d1dec9e86812",
+     "byte": 16155,
+     "aggiornatoIl": "2026-12-12T11:11:05.975Z"
+    },
+    "memorie.json": {
+     "asset": "dokkan.memorie.json.gz",
+     "sha256": "8e7375bf0be79c45386e12b22be56efc729c502afdd90fe886fd9f346ca3b616",
+     "byte": 100409,
+     "aggiornatoIl": "2026-12-12T11:11:05.975Z"
+    },
+    "boss.json": {
+     "asset": "dokkan.boss.json.gz",
+     "sha256": "e7f8d8052e9a9fd61d6c584f559a2f1ec20582254c2759d175d43378bf5462bd",
+     "byte": 4527419,
+     "aggiornatoIl": "2026-12-12T11:11:05.977Z"
+    },
+    "zbattle.json": {
+     "asset": "dokkan.zbattle.json.gz",
+     "sha256": "5a961d194185017ca7e10ded6d3d16396236ac843957d6b441228af84c8d3f86",
+     "byte": 46813,
+     "aggiornatoIl": "2026-12-12T11:11:06.143Z"
+    },
+    "rmbattle.json": {
+     "asset": "dokkan.rmbattle.json.gz",
+     "sha256": "110468b57378b2325eac7620b6f29a82ed2738cc7e777f56f4632dfd5aaa1631",
+     "byte": 47686,
+     "aggiornatoIl": "2026-12-12T11:11:06.147Z"
+    },
+    "schede.json": {
+     "asset": "dokkan.schede.json.gz",
+     "sha256": "43504914548caa7282adca5429d218ed8a035e877b901ccea3c85ac388daa833",
+     "byte": 9135991,
+     "aggiornatoIl": "2026-12-12T11:11:06.151Z"
+    },
+    "guida-gachara-dokkan.json": {
+     "asset": "dokkan.guida-gachara-dokkan.json.gz",
+     "sha256": "d3a21089d38d7f9f60ff8aff23da373ca0f5e4e7259113f8bcf5e72df114cbea",
+     "byte": 260995,
+     "aggiornatoIl": "2026-12-12T11:10:04.316Z"
+    }
+   }
+  },
+  "nikke": {
+   "aggiornatoIl": "2026-12-10T04:18:17.854Z",
+   "file": {
+    "personaggi.json": {
+     "asset": "nikke.personaggi.json.gz",
+     "sha256": "679944277a73311134d589424d6964c12720b0a06b7c0e698556397533a65059",
+     "byte": 55264,
+     "aggiornatoIl": "2026-12-10T04:18:17.854Z"
+    },
+    "guida-lootandwaifus.json": {
+     "asset": "nikke.guida-lootandwaifus.json.gz",
+     "sha256": "3187ea2d9d837564b81cb05b9a9734440a30a91bb7a7d9ba0e014fc77322b8b9",
+     "byte": 23041,
+     "aggiornatoIl": "2026-12-10T04:20:22.515Z"
+    },
+    "guida-nikke-gg.json": {
+     "asset": "nikke.guida-nikke-gg.json.gz",
+     "sha256": "56b4c1820e402391ecdc097af7be4fa27d5e1a49396f2cfc8283df5578719e75",
+     "byte": 34510,
+     "aggiornatoIl": "2026-12-10T04:20:54.128Z"
+    },
+    "guida-nikkers.json": {
+     "asset": "nikke.guida-nikkers.json.gz",
+     "sha256": "9cdcb2437c9945ca59ee69d79342649e6b63e32bb27df9ceb58068715a845328",
+     "byte": 69527,
+     "aggiornatoIl": "2026-10-22T10:48:11.083Z"
+    },
+    "guida-prydwen.json": {
+     "asset": "nikke.guida-prydwen.json.gz",
+     "sha256": "3cdb7105337cae6dea5fadf49f21ecabfe0bf019b77b902d9547956a5a1cba17",
+     "byte": 63812,
+     "aggiornatoIl": "2026-12-10T04:20:22.185Z"
+    },
+    "squadre-nikkers.json": {
+     "asset": "nikke.squadre-nikkers.json.gz",
+     "sha256": "52d305ebd63207501c7e7f8b24d39e4107d027bdf9af6978ffc800fe002e00c1",
+     "byte": 34570,
+     "aggiornatoIl": "2026-12-10T04:22:01.853Z"
+    },
+    "build-prydwen.json": {
+     "asset": "nikke.build-prydwen.json.gz",
+     "sha256": "143b627b13ba11abf9aacf7306a623e6cde38b2f00049456ebe24d6cdcecfd07",
+     "byte": 101843,
+     "aggiornatoIl": "2026-12-10T04:20:22.198Z"
+    },
+    "modalita-nikke-gg.json": {
+     "asset": "nikke.modalita-nikke-gg.json.gz",
+     "sha256": "1ba463f05fe79b33b48b33dec898e1b42e643c2cac12c7d6b4eef2e3d9b11132",
+     "byte": 2455,
+     "aggiornatoIl": "2026-12-10T04:22:02.907Z"
+    },
+    "modalita-prydwen.json": {
+     "asset": "nikke.modalita-prydwen.json.gz",
+     "sha256": "2cce249b3a266479f21bc0a2e72325ee4a510eb88de722bd22d6eb629b2db5dd",
+     "byte": 65654,
+     "aggiornatoIl": "2026-12-10T04:20:22.329Z"
+    },
+    "modalita-skyjlv.json": {
+     "asset": "nikke.modalita-skyjlv.json.gz",
+     "sha256": "6b740d39a639abe044eb170b44adb4be987a2ca03241dc7a0544f9a43646af35",
+     "byte": 10152,
+     "aggiornatoIl": "2026-12-10T04:20:52.238Z"
+    }
+   }
+  },
+  "czn": {
+   "aggiornatoIl": "2026-12-10T04:23:23.886Z",
+   "file": {
+    "personaggi.json": {
+     "asset": "czn.personaggi.json.gz",
+     "sha256": "fc03fd80c04df450ee8809b9edf1a2be092fea09a4dd9458f7e391db737a2c4e",
+     "byte": 9785,
+     "aggiornatoIl": "2026-12-10T04:23:23.886Z"
+    },
+    "boss.json": {
+     "asset": "czn.boss.json.gz",
+     "sha256": "f708dddf92119cdcca88007987f1de83718495ad5db7d65c561061183d433983",
+     "byte": 30710,
+     "aggiornatoIl": "2026-11-18T11:03:09.841Z"
+    },
+    "guida-czn-gg.json": {
+     "asset": "czn.guida-czn-gg.json.gz",
+     "sha256": "c1ccd09bf7e2e970721271320b7b8f681a2cd3debf81a0a7fd8d52d7f43f314d",
+     "byte": 2220,
+     "aggiornatoIl": "2026-12-10T04:25:33.326Z"
+    },
+    "guida-cznmeta.json": {
+     "asset": "czn.guida-cznmeta.json.gz",
+     "sha256": "c6b32dfe2bcbab5da0cd39e2624389865e370e697efe337a06adbf001ab02f3c",
+     "byte": 34153,
+     "aggiornatoIl": "2026-12-10T04:25:30.032Z"
+    },
+    "guida-gachara-czn.json": {
+     "asset": "czn.guida-gachara-czn.json.gz",
+     "sha256": "b57b6f8c40f2dccfdb89ca8b95482bc78fcae52002d1bf357efc10110a837dcc",
+     "byte": 7039,
+     "aggiornatoIl": "2026-12-05"
+    },
+    "guida-prydwen.json": {
+     "asset": "czn.guida-prydwen.json.gz",
+     "sha256": "38389f5cc20ed63253282eb82712baea3a80f6a5db46b76ff5dddeea4e472034",
+     "byte": 13277,
+     "aggiornatoIl": "2026-12-10T04:23:23.886Z"
+    },
+    "squadre-prydwen.json": {
+     "asset": "czn.squadre-prydwen.json.gz",
+     "sha256": "4364eabef2655d70609ca65ae83767c29f88add030f54f7291af1bdc47b40f12",
+     "byte": 45474,
+     "aggiornatoIl": "2026-12-10T04:23:34.124Z"
+    },
+    "build-equipaggiamento.json": {
+     "asset": "czn.build-equipaggiamento.json.gz",
+     "sha256": "2e0a40e2d7549df592ba2b7ee1120d86b7359b1b8e03a4de2fb8f45c803adf83",
+     "byte": 32461,
+     "aggiornatoIl": "2026-11-17"
+    },
+    "build-neutre.json": {
+     "asset": "czn.build-neutre.json.gz",
+     "sha256": "fa1546801bd22c5092d5ab9d74c049222c8c6a62e15bdf01bc2e7d59f2e6396a",
+     "byte": 39827,
+     "aggiornatoIl": "2026-11-17"
+    },
+    "build-prydwen.json": {
+     "asset": "czn.build-prydwen.json.gz",
+     "sha256": "9fa1d291a54172aad1cbb2228703df9cf395fbdeb8b9703e5392c447d00bd0d1",
+     "byte": 930185,
+     "aggiornatoIl": "2026-12-10T04:25:43.337Z"
+    },
+    "build-set-frammenti.json": {
+     "asset": "czn.build-set-frammenti.json.gz",
+     "sha256": "14341f9a41d1b15ba2b45bf6897831a9b6a525fa7a6ed052341236d1b08681ef",
+     "byte": 3308,
+     "aggiornatoIl": "2026-11-24"
+    }
+   }
+  },
+  "bd2": {
+   "aggiornatoIl": "2026-12-10T04:26:50.893Z",
+   "file": {
+    "personaggi.json": {
+     "asset": "bd2.personaggi.json.gz",
+     "sha256": "1b040904602bfc57fd6552a536a9663f3a86a0b74bdb252e73fdfeb829ae25bb",
+     "byte": 58796,
+     "aggiornatoIl": "2026-12-10T04:26:50.893Z"
+    },
+    "costumi.json": {
+     "asset": "bd2.costumi.json.gz",
+     "sha256": "cce578cfdf4bd6e33d44dbc2202d670dd24778a2f5cd30a6e3bec2eadc211270",
+     "byte": 227845,
+     "aggiornatoIl": "2026-12-10T04:26:50.904Z"
+    },
+    "strategie.json": {
+     "asset": "bd2.strategie.json.gz",
+     "sha256": "bf11c79c619b6265d7793ebac7a043e28e415a89cbb38333ace71b103b9717fc",
+     "byte": 812592,
+     "aggiornatoIl": "2026-12-10T04:26:53.879Z"
+    },
+    "guida-abilita-bd2.json": {
+     "asset": "bd2.guida-abilita-bd2.json.gz",
+     "sha256": "7ab77d816379d1b5d9993f91d9569fe7a11e90bebf2f89a56acf1d768b101b19",
+     "byte": 626,
+     "aggiornatoIl": "2026-12-10T04:26:50.904Z"
+    },
+    "guida-banner-recommendation.json": {
+     "asset": "bd2.guida-banner-recommendation.json.gz",
+     "sha256": "f1bcb6594c416035c695b84069091799456d5abe7fca319192a26a722c133f18",
+     "byte": 36529,
+     "aggiornatoIl": "2026-10-23T09:28:10.991Z"
+    },
+    "guida-gachara-bd2.json": {
+     "asset": "bd2.guida-gachara-bd2.json.gz",
+     "sha256": "89fc6b492d0bd99b4514d8bcb18e7af4d4e2ab94073cd578b6a5d1754c4743d7",
+     "byte": 66413,
+     "aggiornatoIl": "2026-12-05"
+    },
+    "guida-giocatori-bd2.json": {
+     "asset": "bd2.guida-giocatori-bd2.json.gz",
+     "sha256": "b63414ae693295650f3d2b34188423386edb0db6d8976613438a3539c8d69530",
+     "byte": 17260,
+     "aggiornatoIl": "2026-12-10T04:26:53.879Z"
+    }
+   }
+  }
+ }
+}
