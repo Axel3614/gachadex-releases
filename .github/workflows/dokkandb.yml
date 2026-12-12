@@ -93,7 +93,8 @@ jobs:
           GH_TOKEN: ${{ secrets.CODICE_TOKEN }}
         run: |
           set -eu
-          gh release download dokkandb-stato -R Axel3614/Gachara -p stato.tar.gz -D "$RUNNER_TEMP"
+          # No stato.tar.gz: the previous upload stopped between deleting the old state and renaming the new one ("Lo stato aggiornato").
+          gh release download dokkandb-stato -R Axel3614/Gachara -p stato.tar.gz -O "$RUNNER_TEMP/stato.tar.gz" || gh release download dokkandb-stato -R Axel3614/Gachara -p stato-nuovo.tar.gz -O "$RUNNER_TEMP/stato.tar.gz"
           mkdir -p "$DOKKANDB_CARTELLA"
           tar -xzf "$RUNNER_TEMP/stato.tar.gz" -C "$DOKKANDB_CARTELLA"
       - name: Le novità
@@ -105,9 +106,18 @@ jobs:
           GH_TOKEN: ${{ secrets.CODICE_TOKEN }}
         run: |
           set -eu
-          tar -czf "$RUNNER_TEMP/stato.tar.gz" -C "$DOKKANDB_CARTELLA" .
+          tar -czf "$RUNNER_TEMP/stato-nuovo.tar.gz" -C "$DOKKANDB_CARTELLA" .
           cp "$DOKKANDB_CARTELLA/cache-versions.json" "$RUNNER_TEMP/versioni.json"
-          gh release upload dokkandb-stato -R Axel3614/Gachara "$RUNNER_TEMP/stato.tar.gz" "$RUNNER_TEMP/versioni.json" --clobber
+          # The new state under another name first, then the old one goes: on 2026-12-10 --clobber deleted stato.tar.gz,
+          # the upload ended in an HTTP 408 and the state was lost (every run after that failed).
+          for prova in 1 2 3 4 5; do
+            gh release upload dokkandb-stato -R Axel3614/Gachara "$RUNNER_TEMP/stato-nuovo.tar.gz" "$RUNNER_TEMP/versioni.json" --clobber && break
+            [ "$prova" = 5 ] && exit 1
+            sleep 60
+          done
+          gh release delete-asset dokkandb-stato stato.tar.gz -R Axel3614/Gachara -y || true
+          id=$(gh api repos/Axel3614/Gachara/releases/tags/dokkandb-stato --jq '.assets[] | select(.name == "stato-nuovo.tar.gz") | .id')
+          gh api -X PATCH "repos/Axel3614/Gachara/releases/assets/$id" -f name=stato.tar.gz > /dev/null
       - name: Lo stato di ieri
         run: npm run stato:dati
       - name: Dokkan
